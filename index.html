@@ -429,6 +429,7 @@ function chEl(c){
   head.appendChild(el("div","ch-num",String(c.n)));
   var t=el("div","ch-title");
   t.appendChild(el("h3",null,c.title));
+  var meta=el("div","ch-meta");
   meta.innerHTML='<span>⏱ '+c.min+' دقيقة</span>'+(DATA.pdf?'<span class="dot">·</span><a href="'+DATA.pdf+'#page='+c.pdf+'" target="_blank" rel="noopener">صفحة '+c.pdf+' في الـPDF</a>':'')+'<span class="dot">·</span><span class="chip js-st">'+(chDone(c)?"خلص":"لسه")+'</span>';
   t.appendChild(meta);
   head.appendChild(t);
