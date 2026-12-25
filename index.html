@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابِن صفحة امتحان تفاعلي | كودي</title>
+<meta name="description" content="صفحة تعلّم تفاعلية: 4 أجزاء و12 فصل في بناء صفحة امتحان تفاعلي، بأسئلة وإجابة وشرح وتصحيح وتقدم محفوظ، مع فحص لملفاتك بعد كل فصل.">
+<meta name="theme-color" content="#0c2c60">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0c2c60; --navy2:#0a2350; --blue:#1273d4; --gold:#f0b429; --green:#0f7a5a;
+  --bg:#f4f7fc; --card:#fff; --ink:#12203a; --muted:#5d6d88; --line:#e2e9f3;
+  --r:16px; --sh:0 1px 2px rgba(12,44,96,.06), 0 8px 24px rgba(12,44,96,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.hero{background:linear-gradient(160deg,var(--navy2) 0%,var(--navy) 55%,#10437f 100%);color:#fff;padding:16px 0 18px;border-radius:0 0 24px 24px}
+.hero-in{display:flex;gap:12px;align-items:center}
+.logo{width:62px;height:62px;border-radius:16px;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+.hero h1{margin:0;font-size:clamp(17px,4.6vw,23px);font-weight:900;line-height:1.35}
+.brand{display:block;font-size:11.5px;font-weight:700;color:#bcd6f7;margin-top:2px}
+.hero p.sub{margin:8px 0 0;font-size:12.5px;color:#cfe0f8;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;line-height:1.2}
+.stat span{font-size:10.5px;color:#cfe0f8;font-weight:700}
+.sticky{position:sticky;top:0;z-index:30;background:rgba(244,247,252,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
+.bar{height:9px;background:#e4ebf6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:width .35s ease}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-row .pct{font-size:12.5px;font-weight:900;color:var(--navy);white-space:nowrap;min-width:56px}
+.bar-wrap{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:var(--navy);color:#fff;min-height:42px}
+.btn.gold{background:linear-gradient(180deg,#f7c948,var(--gold));color:#3a2a00}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:12.5px;min-height:36px;border-radius:10px}
+.btn:active{transform:translateY(1px)}
+.toolbar{display:flex;gap:8px;margin-top:8px}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:10px 36px 10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,115,212,.12)}
+.search .ico{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:#8b9bb6;font-size:14px;pointer-events:none}
+.next{margin:14px 0 4px;background:linear-gradient(160deg,#fff,#f7fbff);border:1.5px solid #cfe0f5;border-radius:var(--r);padding:13px 14px;box-shadow:var(--sh)}
+.next .lbl{font-size:11.5px;font-weight:900;color:var(--green);letter-spacing:.2px}
+.next .t{font-size:15.5px;font-weight:900;color:var(--navy);margin-top:2px}
+.next .m{font-size:12.5px;color:var(--muted)}
+.next .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.note{background:linear-gradient(160deg,#fffaf0,#fff);border:1.5px solid #f3dfa8;border-inline-start:5px solid var(--gold);border-radius:var(--r);padding:12px 14px;margin:14px 0 6px;box-shadow:var(--sh)}
+.note .nh{font-size:14px;font-weight:900;color:#7a5a00;margin:0 0 6px}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding-inline-start:16px;font-size:13.5px;line-height:1.7;margin:4px 0;color:#3a3320}
+.note li::before{content:"\2022";position:absolute;inset-inline-start:2px;color:var(--gold);font-weight:900}
+.note b{color:#5b4300}
+.dropbox .mini{font-size:11.5px;color:#7d8aa0;margin:7px 0 0;line-height:1.6}
+.part{margin:20px 0 4px;scroll-margin-top:96px}
+.part-head{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:var(--sh);cursor:pointer;width:100%;text-align:start;font:inherit;color:inherit}
+.part-head .num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,var(--navy),#10437f);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.part-head .tt{flex:1;min-width:0}
+.part-head .tt b{display:block;font-size:15.5px;font-weight:900;color:var(--navy);line-height:1.35}
+.part-head .tt span{font-size:11.5px;color:var(--muted)}
+.part-head .chev{color:var(--muted);font-size:13px;transition:transform .2s}
+.part[data-open="0"] .chev{transform:rotate(-90deg)}
+.part-body{padding-top:6px}
+.part[data-open="0"] .part-body{display:none}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 13px 11px;margin:10px 0;box-shadow:var(--sh);scroll-margin-top:100px}
+.ch.done{border-color:#b9e2d1;background:linear-gradient(180deg,#fff,#f4fcf8)}
+.ch-head{display:flex;align-items:flex-start;gap:9px}
+.ch-num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#eaf1fb;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:13.5px;border:1px solid #d8e5f6}
+.ch.done .ch-num{background:#e3f7ee;color:var(--green);border-color:#bfe3d3}
+.ch-title{flex:1;min-width:0}
+.ch-title h3{margin:0;font-size:15.5px;font-weight:900;line-height:1.4;color:var(--ink)}
+.ch-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted);font-weight:700}
+.ch-meta a{font-weight:700}
+.ch-meta .dot{opacity:.5}
+.goal{background:#eef5ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:9px 11px;font-size:14px;margin:10px 0 0}
+.goal b{color:var(--navy)}
+h4.sec{margin:12px 0 4px;font-size:12.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:6px}
+h4.sec::before{content:"";width:4px;height:14px;border-radius:3px;background:linear-gradient(var(--blue),var(--green))}
+ol.steps{margin:2px 0 0;padding-inline-start:20px;font-size:14px}
+ol.steps li{margin:3px 0}
+ul.tasks{list-style:none;margin:2px 0 0;padding:0}
+ul.tasks li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.tasks li:last-child{border-bottom:0}
+ul.tasks input{width:20px;height:20px;accent-color:var(--green);flex:0 0 auto;margin:3px 0 0}
+ul.tasks li.on span{color:var(--muted);text-decoration:line-through}
+.dropbox{margin-top:6px;border:2px dashed #c9d8ec;border-radius:12px;padding:11px;background:#fbfdff;text-align:center}
+.dropbox.hot{border-color:var(--blue);background:#eef5ff}
+.dropbox p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.dropbox .pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dropbox input[type=file]{display:none}
+.res{margin-top:9px;text-align:start;font-size:13px}
+.res .box{border-radius:10px;padding:9px 11px}
+.res .ok{background:#e9f8f0;border:1px solid #bfe3d3;color:#0b5c43}
+.res .no{background:#fdecea;border:1px solid #f5c2bd;color:#8c1d16}
+.res ul{margin:6px 0 0;padding-inline-start:18px}
+.res li{margin:2px 0}
+.res .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;background:#eef3fa;color:var(--navy);border:1px solid var(--line)}
+.chip.g{background:#e3f7ee;color:#0b5c43;border-color:#bfe3d3}
+.chip.y{background:#fff6e0;color:#7a5a00;border-color:#f3dfa8}
+.quiz{background:linear-gradient(160deg,var(--navy2),#10437f);color:#eaf3ff;border-radius:18px;padding:15px;margin:14px 0 18px;box-shadow:var(--sh)}
+.quiz h3{margin:0 0 2px;font-size:15.5px;font-weight:900}
+.quiz p.qsub{margin:0 0 8px;font-size:12px;color:#bcd6f7}
+.q{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;margin:9px 0}
+.q .qt{font-size:14px;font-weight:800;margin:0 0 5px}
+.q label{display:block;padding:6px 9px;border-radius:9px;font-size:13.5px;cursor:pointer;border:1px solid transparent}
+.q label:hover{background:rgba(255,255,255,.06)}
+.q label.ok{background:rgba(46,204,113,.2);border-color:#2ecc71}
+.q label.bad{background:rgba(231,76,60,.2);border-color:#e74c3c}
+.q input{margin-inline-end:7px;accent-color:var(--gold)}
+.quiz .qres{font-size:13.5px;font-weight:800;margin-top:8px}
+.quiz .qres.g{color:#7ef0b8}
+.quiz .qres.r{color:#ffb3aa}
+footer{margin:26px 0 90px;padding:16px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+footer a{font-weight:800}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;cursor:pointer;border-radius:10px}
+.bnav button .i{font-size:17px;line-height:1}
+.bnav button.on{color:var(--navy);background:#eef3fa}
+.hidden{display:none !important}
+@media(min-width:760px){
+  .hero{padding:22px 0 24px}
+  .logo{width:76px;height:76px}
+  .ch{padding:16px}
+  .ch-title h3{font-size:16.5px}
+  .bnav{display:none}
+  footer{margin-bottom:26px}
+  .stats{grid-template-columns:repeat(3,minmax(0,180px))}
+}
+@media print{.sticky,.bnav,.dropbox,.toolbar{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <img class="logo" src="logo.png" alt="شعار كودي" width="62" height="62">
+    <div style="min-width:0">
+      <h1>ابِن صفحة امتحان تفاعلي
+        <span class="brand">كودي للبرمجة والتعليم والتدريب</span>
+      </h1>
+      <p class="sub">٤ أجزاء و١٢ فصل. كل فصل: هدف، خطوات، تاسكات تأشّر عليها، ورفع لشغلك يتفحص ويقولك الناقص.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="sPct">0%</b><span>خلصت</span></div>
+      <div class="stat"><b id="sCh">0 من 26</b><span>فصل مكتمل</span></div>
+      <div class="stat"><b id="sStreak">0</b><span>يوم متواصل</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <div class="bar-row">
+      <div class="bar-wrap"><div class="bar"><i id="bar"></i></div></div>
+      <div class="pct" id="pctTxt">0%</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn gold sm" id="resumeBtn" type="button">كمّل من حيث وقفت</button>
+      <div class="search">
+        <input id="q" type="search" placeholder="دوّر على فصل أو كلمة…" aria-label="بحث في الفصول">
+        <span class="ico">🔍</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <div class="next" id="nextCard">
+    <div class="lbl">خطوتك الجاية</div>
+    <div class="t" id="nextT">…</div>
+    <div class="m" id="nextM"></div>
+    <div class="acts">
+      <button class="btn sm" id="goNext" type="button">افتح الفصل</button>
+      <a class="btn ghost sm hidden" id="pdfNext" href="#" target="_blank" rel="noopener">صفحة الـPDF</a>
+    </div>
+  </div>
+  <div class="note" id="noteCard">
+    <p class="nh">📌 حاجتين مهمين قبل ما تبدأ</p>
+    <ul>
+      <li><b>تقدمك محفوظ على الجهاز ده بس.</b> لو مسحت بيانات المتصفح، أو فتحت الصفحة من موبايل تاني، التقدم بيروح ومحتاج تبدأ من الأول.</li>
+      <li><b>الفحص بيقرأ الملفات النصية بس</b> زي js و ejs و json و sql و md. الصور وقاعدة البيانات بيتأكد من اسمها بس، مش من اللي جواها.</li>
+    </ul>
+  </div>
+  <div id="parts"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>الصفحة دي بتعلّمك تبني صفحة امتحان تفاعلي بإيدك · <a href="https://mohamedsharara.github.io/kody-learn/">صفحة بناء المنصة</a> · <a href="https://mohamedsharara.github.io/kody-hub/">كودي: كل الشغل والروابط</a></p>
+    <p>تقدمك محفوظ على الجهاز ده بس. لو مسحت بيانات المتصفح، التقدم بيروح.</p>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="تنقل سريع">
+  <button type="button" data-go="top" class="on"><span class="i">🏠</span>البداية</button>
+  <button type="button" data-go="next"><span class="i">▶️</span>كمّل</button>
+  <button type="button" data-go="prog"><span class="i">📊</span>تقدمي</button>
+</nav>
+
+<script>
+const DATA = {
+  "pdf": null,
+  "parts": [
+    {
+      "id": "p1", "label": "الجزء الأول", "title": "شكل الامتحان", "from": 1, "to": 3, "pdf": 0,
+      "quiz": [
+        {"q": "ليه بنخزّن الإجابة الصح برقم مش بنص الاختيار؟", "a": ["عشان لو النص اتغيّر أو اتعادت صياغته، الإجابة متبوظش", "عشان الرقم أصغر في الملف", "عشان الطالب ميشوفش النص"], "c": 0},
+        {"q": "الشرح بيتخزن فين؟", "a": ["جوه السؤال نفسه كجزء من بياناته", "في ملف لوحده لكل سؤال", "في الكود جوه دالة العرض"], "c": 0},
+        {"q": "إمتى زرار «شوف الإجابة» يبقى متاح؟", "a": ["بعد ما الطالب يختار، ويتقفل بعد الكشف", "من أول ما الصفحة تفتح", "بعد ما يخلص كل الأسئلة"], "c": 0}
+      ],
+      "chapters": [
+        {"n": 1, "title": "الامتحان اللي إحنا بنبنيه", "pdf": 0, "min": 20,
+         "goal": "ترسم شكل صفحة الامتحان قبل أي كود: سؤال، اختيارات، زرار «شوف الإجابة»، وبعده الإجابة الصح والشرح، وفي الآخر نتيجة وشريط تقدم.",
+         "steps": ["ارسم ٤ حالات للصفحة: قبل ما يختار، بعد ما يختار، بعد ما يكشف الإجابة وهو صح، وبعدها وهو غلط.",
+                   "حدد في كل حالة إيه اللي بيظهر وإيه اللي بيتقفل.",
+                   "اكتب إيه اللي محتاج تخزنه بعد كل سؤال عشان تحسب النتيجة في الآخر.",
+                   "صوّر الورقة أو اكتبها في ملف، وارفعها تحت عشان الفحص يقولك ناقصة حاجة ولا لأ."],
+         "tasks": ["رسمت الـ٤ حالات في ورقة واحدة", "حددت إيه اللي بيظهر في كل حالة", "كتبت إيه اللي بيتخزن بعد كل سؤال", "رفعت الرسمة أو الملاحظات تحت"],
+         "check": {"hint": "ارفع صورة الرسمة، أو ملف نصي فيه وصف الحالات الأربعة.",
+                   "rules": [{"t": "any", "label": "فيه ملف مرفوع (صورة أو نص)"},
+                             {"t": "reAny", "re": "سؤال|إجابة|شرح|نتيجة", "label": "الملف بيذكر عناصر الصفحة"}]}},
+        {"n": 2, "title": "شكل السؤال في البيانات", "pdf": 0, "min": 30,
+         "goal": "تعرّف السؤال ككائن واحد: نص السؤال، أربع اختيارات، رقم الإجابة الصح، وشرح بيتعرض بعد الكشف.",
+         "steps": ["اعمل مصفوفة questions فيها ٥ أسئلة على الأقل.",
+                   "كل سؤال: id و text و choices (٤ اختيارات) و correct (رقم الاختيار الصح من ٠) و explanation.",
+                   "خزّن الإجابة برقم مش بنص الاختيار، عشان أي تعديل في صياغة الاختيارات ميكسرش التصحيح.",
+                   "اكتب الشرح جملتين: ليه دي صح، وليه أقرب اختيار غلط مش صح."],
+         "tasks": ["كتبت مصفوفة فيها ٥ أسئلة على الأقل", "كل سؤال فيه ٤ اختيارات", "الإجابة الصح متخزنة برقم (correct)", "كل سؤال له explanation", "رفعت ملف الأسئلة"],
+         "check": {"hint": "ارفع ملف الأسئلة (questions.js أو questions.json).",
+                   "rules": [{"t": "reAny", "re": "choices", "label": "فيه choices لكل سؤال"},
+                             {"t": "reAny", "re": "correct", "label": "فيه correct للإجابة الصح"},
+                             {"t": "reAny", "re": "explanation", "label": "فيه explanation للشرح"}]}},
+        {"n": 3, "title": "تجهيز الصفحة والملفات", "pdf": 0, "min": 25,
+         "goal": "تجهّز ثلاث ملفات: index.html للهيكل، style.css للشكل، و exam.js للمنطق، والصفحة تفتح من غير أخطاء.",
+         "steps": ["index.html فيه حاوية واحدة id بتستقبل الامتحان.",
+                   "اربط style.css و exam.js من index.html.",
+                   "exam.js بيلاقي الحاوية أول ما الصفحة تحمّل.",
+                   "افتح الصفحة في المتصفح وشوف الكونسول فاضي من الأخطاء."],
+         "tasks": ["عملت index.html وربطت بيه style.css و exam.js", "فيه حاوية id للامتحان", "الصفحة بتفتح من غير أخطاء في الكونسول", "شفت الهيكل في المتصفح"],
+         "check": {"hint": "ارفع index.html مع ملف الـ JavaScript.",
+                   "rules": [{"t": "file", "name": "index.html", "label": "ملف index.html موجود"},
+                             {"t": "re", "name": "index.html", "re": "script", "label": "index.html بيربط ملف السكربت"},
+                             {"t": "reAny", "re": "exam\\.js|app\\.js", "label": "فيه ملف JavaScript للامتحان"}]}}
+      ]
+    },
+    {
+      "id": "p2", "label": "الجزء الثاني", "title": "العرض والتفاعل", "from": 4, "to": 6, "pdf": 0,
+      "quiz": [
+        {"q": "عشان الطالب يختار إجابة واحدة بس، تعمل إيه؟", "a": ["تدي كل اختيارات السؤال نفس اسم الـ radio", "تعمل زرار لكل اختيار", "تخلي الاختيار بالكتابة"], "c": 0},
+        {"q": "لو الطالب ضغط «شوف الإجابة» قبل ما يختار؟", "a": ["تظهرله رسالة «اختار إجابة الأول» والزرار يفضل مقفول", "تكشف الإجابة عادي", "تقفل الصفحة"], "c": 0},
+        {"q": "الإجابة الصح والغلط بيتميزوا إزاي؟", "a": ["بلون وإشارة على الاختيار نفسه، مش بكلام تحت بس", "بصوت", "بتغيير ترتيب الاختيارات"], "c": 0}
+      ],
+      "chapters": [
+        {"n": 4, "title": "رسم السؤال على الشاشة", "pdf": 0, "min": 40,
+         "goal": "دالة واحدة بتاخد السؤال وترسمه: نص السؤال، الاختيارات، وزرار «شوف الإجابة».",
+         "steps": ["renderQuestion(q) بتفضي الحاوية الأول، وبعدها ترسم من جديد.",
+                   "اكتب نص السؤال، وبعده لف على choices واعمل لكل اختيار label فيه input من نوع radio.",
+                   "كل اختيارات السؤال بنفس الاسم، عشان يبقى اختيار واحد بس.",
+                   "حط زرار «شوف الإجابة» تحت الاختيارات."],
+         "tasks": ["كتبت دالة renderQuestion", "بترسم نص السؤال والاختيارات", "الاختيارات radio وبنفس الاسم", "الصفحة بتعرض أول سؤال"],
+         "check": {"hint": "ارفع ملف الـ JavaScript اللي فيه دالة العرض.",
+                   "rules": [{"t": "reAny", "re": "renderQuestion|function render", "label": "فيه دالة لعرض السؤال"},
+                             {"t": "reAny", "re": "radio", "label": "الاختيارات radio"}]}},
+        {"n": 5, "title": "اختيار الطالب", "pdf": 0, "min": 30,
+         "goal": "الطالب يختار إجابة واحدة، والاختيار بيتسجل في حالة السؤال، ولو مفيش اختيار مفيش كشف.",
+         "steps": ["استخدم radio عشان الاختيار يبقى واحد بس في السؤال.",
+                   "سجّل الاختيار في حالة (state) لكل سؤال.",
+                   "خلي الاختيار يشتغل بالكيبورد واللمس، والأزرار كبيرة كفاية.",
+                   "لو ضغط «شوف الإجابة» من غير اختيار، اعرض رسالة واضحة."],
+         "tasks": ["الطالب بيختار إجابة واحدة بس", "الاختيار بيتسجل في الحالة", "يشتغل بالكيبورد واللمس", "لو مفيش اختيار بتظهر رسالة واضحة"],
+         "check": {"hint": "ارفع ملف الـ JavaScript بعد ما تضيف تسجيل الاختيار.",
+                   "rules": [{"t": "reAny", "re": "radio", "label": "فيه اختيار من نوع radio"},
+                             {"t": "reAny", "re": "state|answers|selected", "label": "فيه حالة بتسجل اختيار الطالب"}]}},
+        {"n": 6, "title": "زرار شوف الإجابة والشرح", "pdf": 0, "min": 35,
+         "goal": "بعد ما الطالب يختار، الزرار بيكشف الإجابة الصح وشرحها، وميظهرش أي حاجة قبل الاختيار.",
+         "steps": ["الزرار يتفعّل بعد ما يختار، ويتقفل بعد الكشف.",
+                   "لو اختار غلط، علّم اختياره أحمر وعلّم الصح أخضر.",
+                   "لو اختار صح، علّم اختياره أخضر.",
+                   "اعرض الشرح في صندوق واضح تحت الاختيارات."],
+         "tasks": ["الزرار بيتفعّل بعد ما يختار", "الصح أخضر والغلط أحمر", "بيظهر الإجابة الصح لو اختار غلط", "الشرح ظاهر في صندوق واضح", "الزرار بيتقفل بعد الكشف"],
+         "check": {"hint": "ارفع ملف الـ JavaScript اللي فيه الكشف والشرح.",
+                   "rules": [{"t": "reAny", "re": "explanation", "label": "فيه عرض للشرح"},
+                             {"t": "reAny", "re": "شوف الإجابة|reveal|showAnswer|check", "label": "فيه زرار كشف الإجابة"}]}}
+      ]
+    },
+    {
+      "id": "p3", "label": "الجزء الثالث", "title": "التصحيح والتقدم", "from": 7, "to": 9, "pdf": 0,
+      "quiz": [
+        {"q": "السؤال اللي الطالب متجاوبوش بيتحسب إيه؟", "a": ["قرارك: يا غلط، يا بيتعلم إنه فاضي، وتطبقه على الكل", "صح تلقائي", "بيتشال من الامتحان"], "c": 0},
+        {"q": "عشان تحفظ التقدم من غير سيرفر؟", "a": ["localStorage في المتصفح", "ملف على السيرفر", "مش ينفع من غير سيرفر"], "c": 0},
+        {"q": "ليه بنحط رقم نسخة للحفظ؟", "a": ["عشان لو شكل الأسئلة اتغيّر، الحفظ القديم ميضربش الصفحة", "عشان الحفظ يبقى أصغر", "عشان نعرف مين فتح الصفحة"], "c": 0}
+      ],
+      "chapters": [
+        {"n": 7, "title": "التصحيح وحساب النتيجة", "pdf": 0, "min": 35,
+         "goal": "كل سؤال بيتحسب صح أو غلط، والنتيجة والنسبة بتظهر في آخر الامتحان.",
+         "steps": ["خزّن لكل سؤال: هل اتجاوب، وهل صح.",
+                   "احسب score (عدد الصح) و total (عدد الأسئلة).",
+                   "اعرض النسبة في صفحة النتيجة، ومعاها عدد الصح من الإجمالي.",
+                   "قرر السؤال اللي متجاوبش بيتحسب إيه، وطبّق نفس القرار على الكل."],
+         "tasks": ["بيتحسب لكل سؤال صح أو غلط", "فيه score و total", "النتيجة بتظهر في الآخر بالنسبة", "الأسئلة اللي متجاوبتش ليها قاعدة واضحة"],
+         "check": {"hint": "ارفع ملف الـ JavaScript بعد ما تضيف التصحيح.",
+                   "rules": [{"t": "reAny", "re": "score", "label": "فيه حساب للنتيجة"},
+                             {"t": "reAny", "re": "correct", "label": "بيتحسب صح وغلط على correct"}]}},
+        {"n": 8, "title": "التنقل بين الأسئلة", "pdf": 0, "min": 35,
+         "goal": "زرار «التالي» و«السابق» وعدّاد «سؤال ٣ من ٥»، وخريطة صغيرة تبين اللي اتجاوب.",
+         "steps": ["اعمل index للسؤال الحالي، وابدأ من صفر.",
+                   "«التالي» بيحفظ الاختيار ويعرض اللي بعده.",
+                   "«السابق» بيرجع لسؤال اتجاوب، واختياره القديم لسه معلم.",
+                   "عدّاد فوق يبيّن مكانه، وآخر سؤال بيوري زرار النتيجة."],
+         "tasks": ["زرار التالي والسابق شغالين", "فيه عدّاد سؤال X من Y", "الرجوع لسؤال متجاوب بيعرض اختياره", "آخر سؤال بيوري زرار النتيجة"],
+         "check": {"hint": "ارفع ملف الـ JavaScript بعد ما تضيف التنقل.",
+                   "rules": [{"t": "reAny", "re": "next|التالي", "label": "فيه تنقل بين الأسئلة"},
+                             {"t": "reAny", "re": "index|current|questionIndex", "label": "فيه متغير للسؤال الحالي"}]}},
+        {"n": 9, "title": "حفظ التقدم واستئناف الامتحان", "pdf": 0, "min": 35,
+         "goal": "لو قفل الصفحة ورجع، يلاقي إجاباته ونتيجته زي ما سابها، ومعاه زرار يبدأ من الأول.",
+         "steps": ["احفظ الحالة في localStorage بعد كل إجابة، مش في الآخر بس.",
+                   "اقرأ الحفظ أول ما الصفحة تفتح، وكمّل من نفس السؤال.",
+                   "زرار «ابدأ من الأول» بيمسح الحفظ ويرجع لأول سؤال.",
+                   "حط رقم نسخة للحفظ، لو الرقم مختلف امسح القديم وابدأ نضيف."],
+         "tasks": ["بيحفظ الإجابات في localStorage", "لما يرجع بيكمل من مكانه", "زرار البداية من الأول بيمسح الحفظ", "فيه رقم نسخة للحفظ"],
+         "check": {"hint": "ارفع ملف الـ JavaScript بعد ما تضيف الحفظ.",
+                   "rules": [{"t": "reAny", "re": "localStorage", "label": "فيه حفظ في localStorage"}]}}
+      ]
+    },
+    {
+      "id": "p4", "label": "الجزء الرابع", "title": "الموبايل واللمسات الأخيرة", "from": 10, "to": 12, "pdf": 0,
+      "quiz": [
+        {"q": "أهم حاجة في نسخة الموبايل؟", "a": ["أزرار كبيرة وخط مقروء ومفيش سحب أفقي", "صور أكتر", "ألوان أقوى"], "c": 0},
+        {"q": "الشريط الثابت تحت بيعمل مشكلة إمتى؟", "a": ["لما يغطي آخر سؤال، فمحتاج مساحة تحته", "لما يبقى لونه غامق", "لما يبقى فيه زرار واحد"], "c": 0},
+        {"q": "إمتى تعتبر الامتحان جاهز؟", "a": ["لما تجرب الحالات الصعبة: مفيش اختيار، تحديث، رجوع، ونص طويل", "لما الأسئلة تخلص كتابة", "لما يعجبك شكله"], "c": 0}
+      ],
+      "chapters": [
+        {"n": 10, "title": "إيه اللي بيتكسر على الموبايل", "pdf": 0, "min": 30,
+         "goal": "تعرف أشهر خمس مشاكل على الموبايل وتحلها قبل ما الطلبة يفتحوا الصفحة.",
+         "steps": ["حط meta viewport في أول الصفحة.",
+                   "خلي الأزرار والاختيارات ٤٤ بكسل على الأقل، والخط ١٦ بكسل على الأقل.",
+                   "الاختيار الطويل يتكسر على أكتر من سطر، ومفيش سحب أفقي في الصفحة.",
+                   "الشريط الثابت تحت محتاج مساحة تحته، عشان ميغطيش آخر سؤال."],
+         "tasks": ["ضفت meta viewport", "الأزرار ٤٤ بكسل على الأقل والخط مقروء", "مفيش سحب أفقي في الصفحة", "الشريط الثابت مش مغطي المحتوى", "جربت على موبايل حقيقي"],
+         "check": {"hint": "ارفع index.html و style.css.",
+                   "rules": [{"t": "reAny", "re": "viewport", "label": "فيه meta viewport"},
+                             {"t": "reAny", "re": "44px|min-height|font-size", "label": "فيه تحكم في حجم الأزرار أو الخط"}]}},
+        {"n": 11, "title": "شرح الإجابة: صياغة وتنسيق", "pdf": 0, "min": 30,
+         "goal": "الشرح يساعد الطالب يفهم، مش بس يعرف الإجابة الصح.",
+         "steps": ["كل شرح يبدأ بجملة: ليه دي صح.",
+                   "وبعدها جملة: ليه أقرب اختيار غلط مش صح.",
+                   "لو فيه كود أو معادلة، اعرضه بخط ثابت واتجاه من الشمال لليمين.",
+                   "الشرح ميظهرش قبل الكشف، عشان ميبوّظش الامتحان."],
+         "tasks": ["كل سؤال شرحه جملتين على الأقل", "بتشرح ليه الصح صح", "بتشرح ليه الغلط مش صح", "الكود أو المعادلة بخط ثابت", "الشرح مش بيظهر قبل الكشف"],
+         "check": {"hint": "ارفع ملف الأسئلة أو الـ JavaScript.",
+                   "rules": [{"t": "reAny", "re": "explanation", "label": "فيه شرح مربوط بالسؤال"},
+                             {"t": "reAny", "re": "code|pre|monospace", "label": "فيه تنسيق للكود أو المعادلة"}]}},
+        {"n": 12, "title": "اختبر الامتحان قبل ما تنشره", "pdf": 0, "min": 25,
+         "goal": "تعدّي على الحالات اللي بتكسر الامتحانات قبل ما الطلبة يشوفوه.",
+         "steps": ["جرّب تسليم من غير اختيار.",
+                   "جرّب اختيار صح، واختيار غلط، وشوف الشرح في الحالتين.",
+                   "اعمل تحديث في نص الامتحان وارجع، وشوف إجاباتك لسه موجودة.",
+                   "جرّب نص طويل وشاشة صغيرة، وبعدها امسح الحفظ وابدأ من الأول."],
+         "tasks": ["جربت من غير اختيار", "جربت صح وجربت غلط", "عملت تحديث ورجعت والإجابات موجودة", "جربت نص طويل وشاشة صغيرة", "مسحت الحفظ وجربت من الأول"],
+         "check": {"hint": "ارفع ملاحظاتك عن الاختبار، أو ملف المشروع النهائي.",
+                   "rules": [{"t": "any", "label": "فيه ملف مرفوع"}]}}
+      ]
+    }
+  ]
+};
+</script>
+
+<script>
+(function(){
+"use strict";
+var KEY="kody-exam-learn-v1";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function pad(n){return n<10?"0"+n:""+n;}
+function dayKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+var S=(function(){
+  try{
+    var o=JSON.parse(localStorage.getItem(KEY)||"{}");
+    o.tasks=o.tasks||{}; o.checks=o.checks||{}; o.quizzes=o.quizzes||{}; o.days=o.days||[];
+    return o;
+  }catch(e){ return {tasks:{},checks:{},quizzes:{},days:[]}; }
+})();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+(function(){ var t=dayKey(new Date()); if(S.days.indexOf(t)<0){ S.days.push(t); if(S.days.length>400)S.days=S.days.slice(-400); save(); } })();
+
+var ALL=[];
+DATA.parts.forEach(function(p){ p.chapters.forEach(function(c){ c.part=p; ALL.push(c); }); });
+
+function chDone(c){ return c.tasks.every(function(t,i){ return !!S.tasks[c.n+":"+i]; }); }
+function counts(){
+  var d=0,t=0;
+  ALL.forEach(function(c){ c.tasks.forEach(function(x,i){ t++; if(S.tasks[c.n+":"+i]) d++; }); });
+  return {d:d,t:t};
+}
+function pct(){ var k=counts(); return k.t?Math.round(k.d/k.t*100):0; }
+function nextCh(){ for(var i=0;i<ALL.length;i++){ if(!chDone(ALL[i])) return ALL[i]; } return null; }
+function streak(){
+  var set={}; S.days.forEach(function(d){ set[d]=1; });
+  var d=new Date(); var n=0;
+  if(!set[dayKey(d)]) d.setDate(d.getDate()-1);
+  while(set[dayKey(d)]){ n++; d.setDate(d.getDate()-1); if(n>400)break; }
+  return n;
+}
+function minutesLeft(){
+  var m=0; ALL.forEach(function(c){ if(!chDone(c)) m+=c.min||30; });
+  return m;
+}
+
+/* ---------- build ---------- */
+var TEXTRE=/\.(js|mjs|cjs|jsx|ts|json|ejs|html|htm|css|scss|sql|md|txt|env|yml|yaml|sh|xml|vue)$/i;
+
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+
+function chEl(c){
+  var card=el("article","ch"+(chDone(c)?" done":""));
+  card.id="ch-"+c.n;
+  card.dataset.n=c.n;
+  var head=el("div","ch-head");
+  head.appendChild(el("div","ch-num",String(c.n)));
+  var t=el("div","ch-title");
+  t.appendChild(el("h3",null,c.title));
+  meta.innerHTML='<span>⏱ '+c.min+' دقيقة</span>'+(DATA.pdf?'<span class="dot">·</span><a href="'+DATA.pdf+'#page='+c.pdf+'" target="_blank" rel="noopener">صفحة '+c.pdf+' في الـPDF</a>':'')+'<span class="dot">·</span><span class="chip js-st">'+(chDone(c)?"خلص":"لسه")+'</span>';
+  t.appendChild(meta);
+  head.appendChild(t);
+  card.appendChild(head);
+
+  card.appendChild(el("div","goal","<b>الهدف:</b> "+c.goal));
+
+  card.appendChild(el("h4","sec","الخطوات"));
+  var ol=el("ol","steps");
+  c.steps.forEach(function(s){ ol.appendChild(el("li",null,s)); });
+  card.appendChild(ol);
+
+  card.appendChild(el("h4","sec","تاسكات تأشّر عليها"));
+  var ul=el("ul","tasks");
+  c.tasks.forEach(function(txt,i){
+    var li=el("li");
+    if(S.tasks[c.n+":"+i]) li.className="on";
+    var inp=document.createElement("input");
+    inp.type="checkbox"; inp.checked=!!S.tasks[c.n+":"+i];
+    inp.setAttribute("aria-label",txt);
+    inp.addEventListener("change",function(){
+      if(inp.checked) S.tasks[c.n+":"+i]=true; else delete S.tasks[c.n+":"+i];
+      save(); li.classList.toggle("on",inp.checked);
+      card.classList.toggle("done",chDone(c));
+      var st=card.querySelector(".js-st"); if(st) st.textContent=chDone(c)?"خلص":"لسه";
+      paint();
+    });
+    li.appendChild(inp);
+    li.appendChild(el("span",null,txt));
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+
+  card.appendChild(el("h4","sec","ارفع شغلك واتفحص"));
+  var box=el("div","dropbox");
+  box.appendChild(el("p",null,c.check.hint||"ارفع الملفات اللي عملتها في الفصل ده."));
+  var pick=el("div","pick");
+  var bFiles=el("button","btn ghost sm","اختار ملفات"); bFiles.type="button";
+  var bDir=el("button","btn ghost sm","اختار مجلد المشروع"); bDir.type="button";
+  pick.appendChild(bFiles); pick.appendChild(bDir);
+  box.appendChild(pick);
+  var inFiles=document.createElement("input"); inFiles.type="file"; inFiles.multiple=true;
+  var inDir=document.createElement("input"); inDir.type="file"; inDir.multiple=true;
+  inDir.setAttribute("webkitdirectory",""); inDir.setAttribute("directory","");
+  box.appendChild(inFiles); box.appendChild(inDir);
+  box.appendChild(el("p","mini","الفحص بيقرأ الملفات النصية بس. الصور وقاعدة البيانات بيتأكد من اسمها."));
+  var res=el("div","res");
+  var prev=S.checks[c.n];
+  if(prev){ res.appendChild(resultBox(prev.ok,prev.missing||[],prev.count||0,c)); }
+  box.appendChild(res);
+  card.appendChild(box);
+
+  bFiles.addEventListener("click",function(){ inFiles.click(); });
+  bDir.addEventListener("click",function(){ inDir.click(); });
+  [inFiles,inDir].forEach(function(inp){
+    inp.addEventListener("change",function(){
+      var list=inp.files; if(!list||!list.length) return;
+      box.classList.add("hot");
+      res.innerHTML='<div class="box ok">بقرأ الملفات وبفحص…</div>';
+      runCheck(c,list).then(function(out){
+        box.classList.remove("hot");
+        res.innerHTML="";
+        res.appendChild(resultBox(out.ok,out.fails,out.count,c));
+        S.checks[c.n]={ok:out.ok,at:new Date().toISOString(),missing:out.fails,count:out.count};
+        save(); paint();
+      }).catch(function(e){
+        box.classList.remove("hot");
+        res.innerHTML='<div class="box no">حصلت مشكلة وأنا بقرأ الملفات. جرب ترفعهم تاني.</div>';
+      });
+      inp.value="";
+    });
+  });
+
+  return card;
+}
+
+function resultBox(ok,fails,count,c){
+  var d=el("div","box "+(ok?"ok":"no"));
+  if(ok){
+    d.innerHTML="<b>تمام، كل حاجة موجودة.</b> "+(count===1?"ملف واحد اتقرأ":count+" ملفات اتقرأوا")+"، والفحص طابق اللي الفصل بيطلبه.";
+  }else{
+    d.innerHTML="<b>ناقص:</b>";
+    var ul=el("ul");
+    fails.forEach(function(f){ ul.appendChild(el("li",null,f)); });
+    d.appendChild(ul);
+    d.appendChild(el("div","hint","راجع الفصل تاني، وبعد ما تصلّح ارفع الملفات من جديد."+(DATA.pdf?" راجع صفحة "+c.pdf+" في الـPDF لو محتاج تفاصيل.":"")));
+  }
+  return d;
+}
+
+function readFile(f){
+  return new Promise(function(res){
+    var base=(f.name||"").toLowerCase();
+    var rel=((f.webkitRelativePath||f.name)||"").toLowerCase();
+    var rec={base:base,rel:rel,text:null,size:f.size||0};
+    if((TEXTRE.test(base)||base===".env"||base===".gitignore") && rec.size<3000000 && f.text){
+      f.text().then(function(t){ rec.text=t; res(rec); }).catch(function(){ res(rec); });
+    }else{ res(rec); }
+  });
+}
+function runCheck(c,fileList){
+  var arr=Array.prototype.slice.call(fileList).slice(0,400);
+  return Promise.all(arr.map(readFile)).then(function(files){
+    var fails=[], rules=c.check.rules||[];
+    rules.forEach(function(r){
+      var pass=false;
+      if(r.t==="any"){ pass=files.length>0; }
+      if(r.t==="file"){ pass=files.some(function(f){ return f.base.indexOf(String(r.name).toLowerCase())>=0; }); }
+      if(r.t==="re"){
+        pass=files.some(function(f){
+          return f.text && f.base.indexOf(String(r.name).toLowerCase())>=0 && new RegExp(r.re,"i").test(f.text);
+        });
+      }
+      if(r.t==="reAny"){
+        pass=files.some(function(f){ return f.text && new RegExp(r.re,"i").test(f.text); });
+      }
+      if(r.t==="count"){
+        var n=0;
+        files.forEach(function(f){ if(f.text){ var m=f.text.match(new RegExp(r.re,"gi")); if(m) n+=m.length; } });
+        pass=n>=(r.min||1);
+      }
+      if(!pass) fails.push(r.label);
+    });
+    return {ok:fails.length===0, fails:fails, count:files.length};
+  });
+}
+
+function quizEl(p){
+  var wrap=el("div","quiz");
+  wrap.id="quiz-"+p.id;
+  var need=Math.ceil(p.quiz.length*0.7);
+  wrap.appendChild(el("h3",null,"امتحان سريع: "+p.title));
+  wrap.appendChild(el("p","qsub",p.quiz.length+" أسئلة · تجاوب "+need+" صح على الأقل"));
+  var inputs=[];
+  p.quiz.forEach(function(q,qi){
+    var box=el("div","q");
+    box.appendChild(el("p","qt",(qi+1)+". "+q.q));
+    q.a.forEach(function(ans,ai){
+      var lab=document.createElement("label");
+      var inp=document.createElement("input");
+      inp.type="radio"; inp.name="q-"+p.id+"-"+qi; inp.value=ai;
+      inputs.push({q:qi,inp:inp,lab:lab});
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(ans));
+      box.appendChild(lab);
+    });
+    wrap.appendChild(box);
+  });
+  var btn=el("button","btn gold sm","صحّح الامتحان"); btn.type="button";
+  var out=el("div","qres");
+  wrap.appendChild(btn); wrap.appendChild(out);
+  var prev=S.quizzes[p.id];
+  if(prev){ out.className="qres "+(prev.score>=need?"g":"r"); out.textContent="آخر محاولة: "+prev.score+" من "+prev.total; }
+  btn.addEventListener("click",function(){
+    var score=0;
+    inputs.forEach(function(o){
+      var q=p.quiz[o.q];
+      var chosen=wrap.querySelector('input[name="q-'+p.id+'-'+o.q+'"]:checked');
+      o.lab.classList.remove("ok","bad");
+      if(o.inp.value==String(q.c)) o.lab.classList.add("ok");
+      if(chosen && chosen.value===o.inp.value && o.inp.value!==String(q.c)) o.lab.classList.add("bad");
+      if(chosen && chosen===o.inp && o.inp.value===String(q.c)) score++;
+    });
+    var ok=score>=need;
+    out.className="qres "+(ok?"g":"r");
+    out.textContent=ok? ("تمام، "+score+" من "+p.quiz.length+" صح. عدّيت.") : (score+" من "+p.quiz.length+". محتاج "+need+" صح، راجع الفصل وجرب تاني.");
+    S.quizzes[p.id]={score:score,total:p.quiz.length,at:new Date().toISOString()};
+    save(); paint();
+  });
+  return wrap;
+}
+
+function render(){
+  var host=$("#parts");
+  host.innerHTML="";
+  DATA.parts.forEach(function(p,pi){
+    var sec=el("section","part");
+    sec.id="part-"+p.id; sec.dataset.open="1";
+    var done=p.chapters.filter(chDone).length;
+    var head=el("button","part-head");
+    head.type="button"; head.setAttribute("aria-expanded","true");
+    head.innerHTML='<span class="num">'+(pi+1)+'</span><span class="tt"><b>'+p.label+': '+p.title+'</b><span>الفصول '+p.from+' إلى '+p.to+' · خلص '+done+' من '+p.chapters.length+'</span></span><span class="chev">▾</span>';
+    head.addEventListener("click",function(){
+      var open=sec.dataset.open==="1";
+      sec.dataset.open=open?"0":"1";
+      head.setAttribute("aria-expanded",open?"false":"true");
+    });
+    sec.appendChild(head);
+    var body=el("div","part-body");
+    p.chapters.forEach(function(c){ body.appendChild(chEl(c)); });
+    body.appendChild(quizEl(p));
+    sec.appendChild(body);
+    host.appendChild(sec);
+  });
+}
+
+/* ---------- paint summary ---------- */
+function paint(){
+  var k=counts(), P=pct(), doneCh=ALL.filter(chDone).length, st=streak();
+  $("#sPct").textContent=P+"%";
+  $("#sCh").textContent=doneCh+" من "+ALL.length;
+  $("#sStreak").textContent=st;
+  $("#bar").style.width=P+"%";
+  $("#pctTxt").textContent=P+"%";
+  var n=nextCh();
+  if(n){
+    $("#nextT").textContent="الفصل "+n.n+": "+n.title;
+    $("#nextM").textContent=n.part.title+" · حوالي "+n.min+" دقيقة · باقي لك "+minutesLeft()+" دقيقة لو كمّلت كل حاجة";
+    $("#goNext").textContent="افتح الفصل "+n.n;
+    if(DATA.pdf){ $("#pdfNext").href=DATA.pdf+"#page="+n.pdf; $("#pdfNext").classList.remove("hidden"); }
+    else { $("#pdfNext").classList.add("hidden"); }
+    $("#goNext").dataset.n=n.n;
+  }else{
+    $("#nextT").textContent="خلصت الـ26 فصل. جرب تنشر المنصة وتجربها من الموبايل.";
+    $("#nextM").textContent="راجع امتحانات الأجزاء، وتأكد إن كل ملف اتفحص.";
+    $("#goNext").textContent="ارجع لأول فصل";
+    $("#goNext").dataset.n="1";
+    $("#pdfNext").classList.add("hidden");
+  }
+  $$(".part-head").forEach(function(h,i){
+    var p=DATA.parts[i]; if(!p) return;
+    var d=p.chapters.filter(chDone).length;
+    var sp=h.querySelector(".tt span");
+    if(sp) sp.textContent="الفصول "+p.from+" إلى "+p.to+" · خلص "+d+" من "+p.chapters.length;
+  });
+}
+
+function goChapter(n){
+  var card=$("#ch-"+n);
+  if(!card) return;
+  var part=card.closest(".part");
+  if(part && part.dataset.open==="0"){ part.dataset.open="1"; }
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.style.transition="box-shadow .4s";
+  card.style.boxShadow="0 0 0 3px rgba(18,115,212,.45)";
+  setTimeout(function(){ card.style.boxShadow=""; },1600);
+}
+function toast(msg){
+  var t=el("div",null,msg);
+  t.style.cssText="position:fixed;inset-inline:16px;bottom:76px;z-index:60;background:#0c2c60;color:#fff;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)";
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); },3200);
+}
+
+/* ---------- wiring ---------- */
+$("#goNext").addEventListener("click",function(){ goChapter(this.dataset.n||"1"); });
+$("#resumeBtn").addEventListener("click",function(){
+  var n=nextCh();
+  if(n){ goChapter(n.n); }
+  else{ toast("خلصت كل الفصول. ارجع لأي فصل تراجعه."); }
+});
+$$(".bnav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$(".bnav button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    var g=b.dataset.go;
+    if(g==="top"){ window.scrollTo({top:0,behavior:"smooth"}); }
+    if(g==="next"){ var n=nextCh(); if(n){ goChapter(n.n); } else { toast("مفيش فصول باقية. تمام."); } }
+    if(g==="prog"){
+      var k=counts();
+      toast("خلصت "+k.d+" تاسك من "+k.t+" · "+pct()+"% · "+streak()+" يوم متواصل");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  });
+});
+var q=$("#q");
+q.addEventListener("input",function(){
+  var v=q.value.trim().toLowerCase();
+  $$(".part").forEach(function(sec){
+    var any=false;
+    $$(".ch",sec).forEach(function(card){
+      var n=card.dataset.n;
+      var c=ALL.filter(function(x){ return String(x.n)===n; })[0];
+      var hay=(c.title+" "+c.goal+" "+c.steps.join(" ")+" "+c.tasks.join(" ")).toLowerCase();
+      var show=!v||hay.indexOf(v)>=0;
+      card.classList.toggle("hidden",!show);
+      if(show) any=true;
+    });
+    var quiz=sec.querySelector(".quiz");
+    if(quiz) quiz.classList.toggle("hidden",!!v);
+    sec.classList.toggle("hidden",!any);
+    if(v && any) sec.dataset.open="1";
+  });
+});
+
+render(); paint();
+})();
+</script>
+</body>
+</html>
